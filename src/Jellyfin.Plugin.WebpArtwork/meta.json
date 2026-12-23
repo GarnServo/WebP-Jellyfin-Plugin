@@ -1,10 +1,10 @@
 {
   "guid": "0d5c7a52-6a55-4f0e-9d3c-2f8f5f1c7b41",
   "name": "WebP Artwork",
-  "overview": "Converts media artwork to WebP on a schedule",
-  "description": "Converts posters, logos, backdrops and other media artwork to WebP in a scheduled task. People and photos are never touched.",
+  "overview": "Replaces media artwork with WebP versions on a schedule",
+  "description": "Converts posters, logos, backdrops and other media artwork to WebP. WARNING: this permanently replaces the original image files, so back up any artwork you cannot download again. The first run starts at 04:00 after you install the plugin. To change that, open Dashboard > Scheduled Tasks. People and photos are never touched.",
   "category": "General",
-  "owner": "WebP Artwork",
+  "owner": "GarnServo",
   "version": "1.0.0.0",
   "targetAbi": "12.0.0.0",
   "changelog": "Initial release",
