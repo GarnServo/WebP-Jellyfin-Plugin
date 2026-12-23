@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # NuGet is left out on purpose: those versions must match what Jellyfin 12.0 ships.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

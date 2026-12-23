@@ -1,0 +1,14 @@
+{
+  "guid": "0d5c7a52-6a55-4f0e-9d3c-2f8f5f1c7b41",
+  "name": "WebP Artwork",
+  "overview": "Converts media artwork to WebP on a schedule",
+  "description": "Converts posters, logos, backdrops and other media artwork to WebP in a scheduled task. People and photos are never touched.",
+  "category": "General",
+  "owner": "WebP Artwork",
+  "version": "1.0.0.0",
+  "targetAbi": "12.0.0.0",
+  "changelog": "Initial release",
+  "status": "Active",
+  "autoUpdate": false,
+  "assemblies": ["Jellyfin.Plugin.WebpArtwork.dll"]
+}

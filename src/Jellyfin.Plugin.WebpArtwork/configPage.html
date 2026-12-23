@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>WebP Artwork</title>
+</head>
+<body>
+    <div id="WebpArtworkConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button">
+        <div data-role="content">
+            <div class="content-primary">
+                <h2>WebP Artwork</h2>
+                <form id="WebpArtworkConfigForm">
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="WebpArtworkQuality">WebP quality</label>
+                        <input id="WebpArtworkQuality" type="number" is="emby-input" min="1" max="100" step="1" required />
+                        <div class="fieldDescription">1 to 100. 90 is hard to tell apart from the original, and 100 is lossless. Applies to images converted from now on.</div>
+                    </div>
+                    <p>Conversion replaces the original files. To change when it runs, or to run it now, open <strong>Dashboard &gt; Scheduled Tasks &gt; Convert artwork to WebP</strong>.</p>
+                    <button is="emby-button" type="submit" class="raised button-submit block emby-button"><span>Save</span></button>
+                </form>
+            </div>
+        </div>
+        <script type="text/javascript">
+            (function () {
+                var pluginId = '0d5c7a52-6a55-4f0e-9d3c-2f8f5f1c7b41';
+                var quality = document.querySelector('#WebpArtworkQuality');
+
+                document.querySelector('#WebpArtworkConfigPage').addEventListener('pageshow', function () {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        quality.value = config.Quality;
+                        Dashboard.hideLoadingMsg();
+                    });
+                });
+
+                document.querySelector('#WebpArtworkConfigForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        config.Quality = parseInt(quality.value, 10);
+                        return ApiClient.updatePluginConfiguration(pluginId, config);
+                    }).then(Dashboard.processPluginConfigurationUpdateResult);
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>
