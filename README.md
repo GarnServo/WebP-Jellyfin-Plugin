@@ -9,7 +9,7 @@ Converts media artwork (posters, logos, backdrops, banners, thumbs, disc art) to
 1. In Jellyfin, open **Dashboard > Plugins** and add this repository:
 
    ```
-   https://github.com/GarnServo/WebPJellyfinPlugin/releases/latest/download/manifest.json
+   https://github.com/GarnServo/WebP-Jellyfin-Plugin/releases/latest/download/manifest.json
    ```
 
 2. Install **WebP Artwork** from the catalogue and restart Jellyfin.
